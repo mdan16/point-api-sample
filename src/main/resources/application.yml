@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: point-api-sample
+  jackson:
+    deserialization:
+      # ポイントは整数（設計資料 1章）。既定では 1.5 が黙って 1 に切り捨てられるため、エラーにする
+      accept-float-as-int: false
+  datasource:
+    url: ${POINT_DB_URL:jdbc:postgresql://localhost:5432/point}
+    username: ${POINT_DB_USER:point}
+    password: ${POINT_DB_PASSWORD:}
+    hikari:
+      # 設計資料 6.2: ロック取得後の読み直しで最新のコミットが見えるのは READ COMMITTED だから
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+
+# 設計資料 13章「実装前に決めること」の推奨値
+point:
+  zone: Asia/Tokyo
+  grant-validity: 1y
+  reservation-ttl: 30m
+  idempotency-retention: 72h
+  scheduling:
+    enabled: true
+    expiration-interval: 1m
+    integrity-check-cron: "0 0 4 * * *"

@@ -1,0 +1,15 @@
+package com.example.point.service.domain;
+
+/** 業務エラーの種類。HTTP ステータスへの対応は Controller 層が決める。 */
+public enum ErrorCode {
+    INSUFFICIENT_BALANCE,
+    INVALID_EXPIRY,
+    GRANT_NOT_FOUND,
+    GRANT_SOURCE_CONFLICT,
+    RESERVATION_NOT_FOUND,
+    RESERVATION_NOT_ACTIVE,
+    CAPTURE_EXCEEDS_RESERVATION,
+    CAPTURE_NOT_FOUND,
+    REFUND_EXCEEDS_CAPTURE,
+    IDEMPOTENCY_KEY_REUSED
+}
